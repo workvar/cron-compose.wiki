@@ -3,7 +3,7 @@
 CronCompose is a **self-hosted control plane** for writing, scheduling, and managing cron-style jobs across remote Linux machines — Raspberry Pi, EC2, bare metal, or any Linux box. You write a shell script in the web UI, set a schedule (for example “every 6 hours”), pick the server it runs on, and CronCompose deploys it, runs it on time, and shows live logs and run history.
 
 **Repository:** [workvar/cron-compose](https://github.com/workvar/cron-compose)  
-**Current release:** [v0.0.1](https://github.com/workvar/cron-compose/releases/tag/v0.0.1)
+**Current release:** [v0.0.3](https://github.com/workvar/cron-compose/releases/tag/v0.0.3) — see [[Releases]]
 
 ## Why it exists
 
@@ -70,6 +70,7 @@ Open the printed URL (it redirects to `/app`), sign in with the admin you create
 | [[Web-Terminal\|Web terminal]] | Browser PTY on enrolled servers |
 | [[Data-Model\|Data model]] | Postgres entities |
 | [[Operations]] | Metrics, OIDC, agent packages, retention |
+| [[Releases]] | Version history and upgrade notes |
 | [[Roadmap]] | What’s shipped and what is not |
 
 Source-of-truth design docs also live in the repo under [`docs/`](https://github.com/workvar/cron-compose/tree/main/docs). This wiki is the public guide; those files are the detailed spec.

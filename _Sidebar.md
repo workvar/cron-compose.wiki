@@ -19,3 +19,4 @@
 * [[Connectors]]
 * [[Web-Terminal|Web terminal]]
 * [[Operations]]
+* [[Releases]]

@@ -67,7 +67,28 @@ Each package:
 
 The unit hardens the runtime: `NoNewPrivileges`, `ProtectSystem=full`, `ProtectHome=true`, `PrivateTmp=true`.
 
-One-off without apt/apk: `scripts/install-agent.sh`.
+One-off without apt/apk: `scripts/install-agent.sh` (also writes sudoers for `ss`/`lsof` on Linux when missing).
+
+## Agent socket inspection (Ports page)
+
+Since **v0.0.3**, the Ports page needs the agent to run `ss` or `lsof` with enough privilege to see process IDs on listen sockets. Unprivileged `ss -p` often omits them.
+
+| Install | Agent user | What to do |
+|---------|------------|------------|
+| `install-agent.sh` | `croncompose` | Sudoers created at install |
+| Source / pm2 (e.g. Raspberry Pi) | `pi` or your login user | Add sudoers manually |
+
+```sh
+# example: source install, agent runs as pi
+sudo tee /etc/sudoers.d/croncompose-agent <<'EOF'
+pi ALL=(root) NOPASSWD: /usr/bin/ss, /usr/bin/lsof
+EOF
+sudo chmod 0440 /etc/sudoers.d/croncompose-agent
+sudo visudo -c
+sudo -n ss -H -lntp | head
+```
+
+Use `which ss lsof` if paths differ. After upgrading the agent binary, restart it (`pm2 restart croncompose-agent` or `systemctl restart croncompose-agent`).
 
 ## Process management (source install)
 

@@ -38,14 +38,31 @@ Full design: [`docs/connectors.md`](https://github.com/workvar/cron-compose/blob
 | Docker | `docker version` | compose files | `docker compose config -q` | `up -d` / container restart | containers |
 | pm2 | `pm2 --version` (per user) | ecosystem / `pm2 save` dump | JSON on start | reload/restart | processes |
 
+## Ports page
+
+The **Ports** sidebar lists TCP listen sockets owned by **systemd** or **pm2**. Each connector also has a **Ports** tab. You can label sockets (stored on the control plane) and **Close** a port — that stops the owning unit or pm2 process, not a raw `kill`.
+
+How the agent finds sockets (since **v0.0.3**):
+
+1. `ss -lntp`, then `lsof` if `ss` omits PIDs (common when the agent is unprivileged).
+2. Retry with passwordless `sudo` for `ss` / `lsof` when sudoers allows it.
+3. Map PIDs to owners: systemd via `systemctl show` + cgroup PIDs; pm2 via `jlist` + child processes.
+
+**If the page is empty but connectors show services running**, the agent user usually needs sudo for socket tools. See [[Operations#agent-socket-inspection-ports-page|Operations — socket inspection]].
+
+| Install | Typical agent user |
+|---------|-------------------|
+| `scripts/install-agent.sh` | `croncompose` (sudoers written automatically) |
+| Source install (`pm2` on a Pi) | Your login user (e.g. `pi`) — add sudoers manually |
+
 ## Designed, not implemented
 
 Apache, Caddy, Traefik, HAProxy, system cron, ufw. The tables and security notes are in the repo spec. Extra guardrails are already specified for **ufw** (must not drop the control path) and **cron** (overlaps CronCompose’s own jobs).
 
 ## Access control
 
-- Viewer: list connectors, status, operations history.
-- Operator: lifecycle actions (start/stop/…).
+- Viewer: list connectors, status, operations history, ports.
+- Operator: lifecycle actions (start/stop/…), port labels.
 - Admin: read and write config bytes, snapshots, restore.
 
 Every mutating call is audited. Apply uses `base_checksum` so a concurrent edit is refused rather than overwritten.
