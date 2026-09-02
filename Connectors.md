@@ -48,12 +48,12 @@ How the agent finds sockets (since **v0.0.3**):
 2. Retry with passwordless `sudo` for `ss` / `lsof` when sudoers allows it.
 3. Map PIDs to owners: systemd via `systemctl show` + cgroup PIDs; pm2 via `jlist` + child processes.
 
-**If the page is empty but connectors show services running**, the agent user usually needs sudo for socket tools. See [[Operations#agent-socket-inspection-ports-page|Operations — socket inspection]].
+**If the page is empty but connectors show services running**, re-run the installer or `sudo ./install/lib/agent_sudoers.sh <agent-user>`. See [[Operations#agent-socket-inspection-ports-page|Operations — socket inspection]].
 
-| Install | Typical agent user |
-|---------|-------------------|
-| `scripts/install-agent.sh` | `croncompose` (sudoers written automatically) |
-| Source install (`pm2` on a Pi) | Your login user (e.g. `pi`) — add sudoers manually |
+| Install | Typical agent user | Sudoers |
+|---------|-------------------|---------|
+| `scripts/install-agent.sh` | `croncompose` | automatic |
+| Source install (`pm2` on a Pi) | your login user (e.g. `pi`) | `./install/install.sh` or `agent_sudoers.sh` |
 
 ## Designed, not implemented
 
