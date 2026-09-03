@@ -43,7 +43,21 @@ cd cron-compose
 ./install/install.ps1
 ```
 
-Four questions: public URL, HTTP port, database, admin login. `--advanced` asks the long form. Secrets are generated (or reused from an existing `.env` so re-running never orphans stored secrets).
+Four questions: public URL, HTTP port, database, admin login. Secrets are generated (or reused from an existing `.env` so re-running never orphans stored secrets).
+
+### `--advanced`
+
+The default path is those four questions. For runtime directory, every port, the database method menu (OS package manager or Docker Postgres), log level, **OIDC SSO**, and extra `KEY=VALUE` lines:
+
+```sh
+./install/install.sh --advanced
+```
+
+When it asks **Configure OIDC single sign-on now?**, put the identity provider’s **client id** and **secret** there (GitLab Applications work; GitHub OAuth Apps are not OIDC). Register this callback with the provider:
+
+`https://<your-host>/api/v1/auth/oidc/callback`
+
+You can also paste the same keys into `.env` later and `./croncompose-ctl.sh restart`. Details: [[Operations#OIDC SSO]].
 
 Then:
 

@@ -58,7 +58,7 @@ Open the printed URL (it redirects to `/app`), sign in with the admin you create
 |------|----------------|
 | [[How-it-Works\|How it works]] | End-to-end flow: enroll, sync, schedule, run, logs |
 | [[Architecture]] | Components, topology, scheduling model, transport |
-| [[Installation]] | From-source installer, Docker Compose, agent install |
+| [[Installation]] | From-source installer (`--advanced` for OIDC), Docker Compose, agent install |
 | [[Compatibility]] | OS, runtimes, architectures, connectors, limits |
 | [[Deployment]] | Production topology, TLS, env, hardening |
 | [[Security]] | Auth, RBAC, mTLS, secrets, threat model |
@@ -69,7 +69,7 @@ Open the printed URL (it redirects to `/app`), sign in with the admin you create
 | [[Connectors]] | nginx, systemd, Docker, pm2 from the portal |
 | [[Web-Terminal\|Web terminal]] | Browser PTY on enrolled servers |
 | [[Data-Model\|Data model]] | Postgres entities |
-| [[Operations]] | Metrics, OIDC, agent packages, retention |
+| [[Operations]] | Metrics, OIDC (`--advanced` / `.env`), agent packages, retention |
 | [[Releases]] | Version history and upgrade notes |
 | [[Roadmap]] | What’s shipped and what is not |
 

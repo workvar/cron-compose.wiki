@@ -43,7 +43,7 @@ The control plane reads the environment. Source installs use a `0600` `.env` at 
 | `SECRETS_MASTER_KEY` | 32-byte hex wrapping stored secrets. **Set in prod.** Back it up. |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Bootstrap admin; upserted **every boot**. |
 | `TLS_DIR` / `TLS_HOSTS` | Agent-facing CA + server cert. Persist `TLS_DIR`. SANs must include the name agents dial. |
-| `OIDC_*` | Optional SSO. |
+| `OIDC_*` | Optional SSO. Prompted by `./install/install.sh --advanced`, or set in `.env` and restart. See [[Operations#OIDC SSO]]. |
 | `METRICS_TOKEN` | If set, `/metrics` requires `Authorization: Bearer`. |
 | `RUN_LOG_MAX_BYTES` | Per-run log cap. Default 5 MiB. |
 | `RETENTION_*_DAYS` | Prune windows. `0` (default) never prunes. |

@@ -31,15 +31,23 @@ Alert first on `cc_agents_connected` dropping below fleet size, and `cc_notifica
 
 ## OIDC SSO
 
-Set the `OIDC_*` env vars on the control plane:
+The default installer does not ask for SSO. Use **`--advanced`** (or edit `.env` after install):
+
+```sh
+./install/install.sh --advanced
+```
+
+Put the application **client id** and **secret** in when prompted (or set the env vars below and restart).
 
 | Variable | Purpose |
 |----------|---------|
-| `OIDC_ISSUER_URL` | e.g. `https://login.example.com`. Discovery at startup |
-| `OIDC_CLIENT_ID` | Client id |
-| `OIDC_CLIENT_SECRET` | Omit for public clients |
-| `OIDC_REDIRECT_URL` | `https://cc.example.com/api/v1/auth/oidc/callback` |
+| `OIDC_ISSUER_URL` | e.g. `https://gitlab.com` or `https://login.example.com`. Discovery at startup |
+| `OIDC_CLIENT_ID` | Application / client id |
+| `OIDC_CLIENT_SECRET` | Application secret. Omit for public clients |
+| `OIDC_REDIRECT_URL` | Register `https://<host>/api/v1/auth/oidc/callback` with the IdP. Derived from `PUBLIC_BASE_URL` if unset |
 | `OIDC_DEFAULT_ROLE` | First SSO login. Default `viewer` |
+
+GitLab Applications work as OIDC. GitHub OAuth Apps / GitHub Apps do not.
 
 Flow: `/auth/oidc/start` → IdP → `/auth/oidc/callback` (state cookie, code exchange, `id_token`, email+name claims). Missing users are auto-provisioned with an empty password hash (SSO-only). Session cookie is set; browser redirects to `/` or saved `next`.
 
