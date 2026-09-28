@@ -11,6 +11,8 @@ This reuses the agent’s outbound gRPC stream. No inbound access to the server.
 
 **Admin/owner only.** A shell runs as the agent’s OS user (often powerful, depending on install). Viewers and operators cannot open a terminal; the entry point is hidden from them.
 
+To open shells as other OS users, enable [[Agent root access|Agent-Root-Access]] on the server page.
+
 Every session is audited: `terminal.open` and `terminal.close`, with actor, server, session id, and mode.
 
 ## Flow

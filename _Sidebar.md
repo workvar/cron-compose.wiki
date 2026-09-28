@@ -18,5 +18,6 @@
 * [[CLI]]
 * [[Connectors]]
 * [[Web-Terminal|Web terminal]]
+* [[Agent-Root-Access|Agent root access]]
 * [[Operations]]
 * [[Releases]]
