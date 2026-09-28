@@ -7,6 +7,7 @@
 
 **Get started**
 * [[Installation]]
+* [[Agent-Installation|Agent installation]]
 * [[Deployment]]
 * [[Development]]
 

@@ -103,7 +103,7 @@ Published ports: HTTP (`PUBLIC_PORT`, default 8080) and gRPC (`PUBLIC_GRPC_PORT`
 
 ## Installing an agent on a remote server
 
-Create a server in the UI to mint a token, then on the target:
+Create a server in the UI to mint a token, then on the target. Full guide, including the gRPC address requirements, verification and uninstall: [[Agent installation|Agent-Installation]].
 
 ### One-liner (from a GitHub release)
 
@@ -155,6 +155,8 @@ The Linux/macOS control-plane installer can also enroll a **local** agent so the
 ```
 
 Removes pm2 processes, systemd units, runtime dir, built artifacts, `.env`, and optionally the database. Leaves the checkout, PostgreSQL, Node, and pm2 installed.
+
+To remove an agent from a remote server, see [[Agent installation|Agent-Installation#uninstall-an-agent-linux-script-install]].
 
 ## Troubleshooting
 
