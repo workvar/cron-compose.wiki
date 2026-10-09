@@ -2,6 +2,8 @@
 * [[Home]]
 * [[How-it-Works|How it works]]
 * [[Architecture]]
+* [[Diagrams]]
+* [[Design-Decisions|Design decisions]]
 * [[Compatibility]]
 * [[Roadmap]]
 

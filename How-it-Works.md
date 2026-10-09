@@ -2,6 +2,10 @@
 
 CronCompose has one operator-facing loop: **define a server → enroll an agent → write a job → it runs on the box → you watch logs**. Everything else (RBAC, secrets, connectors, terminal) rides the same control plane and the same outbound agent stream.
 
+![Agent enroll, sync, and run](diagrams/agent-job-sequence.png)
+
+Full gallery: [[Diagrams]] · Why agent-local scheduling: [[Design-Decisions#ADR-001 — Agent-local scheduler (not central)]]
+
 ## 1. Sign in
 
 The control plane upserts a seed admin from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` on boot (role `owner`). You sign in with email and password; the browser stores an HttpOnly session cookie (`cc_session`, HMAC-SHA256, 7-day TTL). Optional OIDC SSO can sit alongside password login. API callers use a bearer token instead of a cookie.

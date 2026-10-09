@@ -1,5 +1,7 @@
 # Data model
 
+> Run status map: [[Diagrams#Job run status lifecycle]] · Definition sync: [[Diagrams#Job definition and log data flow]] · [[Design-Decisions#ADR-004 — Immutable job versions]]
+
 PostgreSQL. IDs are ULIDs stored as `text` (sortable, agent-generatable). Timestamps are `timestamptz`. JSON is `jsonb`. Spec: [`docs/data-model.md`](https://github.com/workvar/cron-compose/blob/main/docs/data-model.md). Schema evolves via numbered files in [`migrations/`](https://github.com/workvar/cron-compose/tree/main/migrations).
 
 Multi-tenancy is deferred. One deployment is one tenant; `org_id` can be added later.

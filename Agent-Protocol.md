@@ -1,5 +1,9 @@
 # Agent protocol
 
+> Sequence diagram: [[Diagrams#Agent enroll, sync, and run]] · Run states: [[Diagrams#Job run status lifecycle]]
+
+
+
 The agent is a single Go binary on each target. It dials out, holds its own job definitions, runs them on a local schedule, and reports back. Spec: [`docs/agent-protocol.md`](https://github.com/workvar/cron-compose/blob/main/docs/agent-protocol.md). Protobuf: [`proto/agent.proto`](https://github.com/workvar/cron-compose/blob/main/proto/agent.proto).
 
 ## Lifecycle

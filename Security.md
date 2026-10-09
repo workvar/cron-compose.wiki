@@ -1,5 +1,7 @@
 # Security
 
+> Related ADRs: [[Design-Decisions#ADR-002 — Outbound mTLS gRPC (not inbound SSH / WebSocket-first)]] · [[Design-Decisions#ADR-005 — Secrets: envelope encryption, write-only API, inject at sync]] · [[Design-Decisions#ADR-008 — Agent root is explicit and narrow]]
+
 CronCompose runs arbitrary shell scripts on the operator’s servers. Security is core, not an afterthought.
 
 ## User authentication

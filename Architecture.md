@@ -1,5 +1,11 @@
 # Architecture
 
+> Visual maps: [[Diagrams]] · Design rationale: [[Design-Decisions]]
+
+![Runtime architecture](diagrams/runtime-architecture.png)
+
+[Interactive runtime diagram](html/runtime-architecture.html) · Also available signed-in at `/app/architecture`.
+
 ## Goals
 
 - Manage scheduled shell jobs across many Linux servers from one web UI.

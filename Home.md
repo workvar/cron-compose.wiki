@@ -5,6 +5,12 @@ CronCompose is a **self-hosted control plane** for writing, scheduling, and mana
 **Repository:** [workvar/cron-compose](https://github.com/workvar/cron-compose)  
 **Current release:** [v0.0.3](https://github.com/workvar/cron-compose/releases/tag/v0.0.3) — see [[Releases]]
 
+### Architecture at a glance
+
+![Runtime architecture](diagrams/runtime-architecture.png)
+
+[[Diagrams|All diagrams]] · [[Architecture]] · [[Design-Decisions|Design decisions]] · [[How-it-Works|How it works]]
+
 ## Why it exists
 
 Classic cron lives on each box: `crontab -e`, no history, no live logs, and no way to manage a fleet from one place. Hosted job runners assume inbound access to the worker, which fails for a Pi behind a home router. CronCompose is built for the other case:
