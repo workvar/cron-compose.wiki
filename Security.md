@@ -1,6 +1,6 @@
 # Security
 
-> Related ADRs: [[Design-Decisions#ADR-002 — Outbound mTLS gRPC (not inbound SSH / WebSocket-first)]] · [[Design-Decisions#ADR-005 — Secrets: envelope encryption, write-only API, inject at sync]] · [[Design-Decisions#ADR-008 — Agent root is explicit and narrow]]
+> Related ADRs: [ADR-002 — Outbound mTLS gRPC (not inbound SSH / WebSocket-first)](Design-Decisions.md#adr-002-outbound-mtls-grpc-not-inbound-ssh-websocket-first) · [ADR-005 — Secrets: envelope encryption, write-only API, inject at sync](Design-Decisions.md#adr-005-secrets-envelope-encryption-write-only-api-inject-at-sync) · [ADR-008 — Agent root is explicit and narrow](Design-Decisions.md#adr-008-agent-root-is-explicit-and-narrow)
 
 CronCompose runs arbitrary shell scripts on the operator’s servers. Security is core, not an afterthought.
 
@@ -8,7 +8,7 @@ CronCompose runs arbitrary shell scripts on the operator’s servers. Security i
 
 - Email + password, hashed (Argon2id / bcrypt). Session cookie `cc_session`: HMAC-SHA256, HttpOnly, SameSite=Lax, 7-day TTL. In production serve over TLS so `Secure` applies.
 - API tokens: bearer, stored only as a hash, plaintext shown once at creation, revocable.
-- Optional **OIDC SSO**: auto-provisions users by email with `OIDC_DEFAULT_ROLE` (default `viewer`). Password login stays available. See [[Operations]].
+- Optional **OIDC SSO**: auto-provisions users by email with `OIDC_DEFAULT_ROLE` (default `viewer`). Password login stays available. See [Operations](Operations.md).
 
 Open endpoints (no user session): `/healthz`, `/api/v1/auth/login`, `/api/v1/agents/enroll` (one-time token of its own).
 

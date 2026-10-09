@@ -1,6 +1,6 @@
 # Architecture
 
-> Visual maps: [[Diagrams]] · Design rationale: [[Design-Decisions]]
+> Visual maps: [Diagrams](Diagrams.md) · Design rationale: [Design Decisions](Design-Decisions.md)
 
 ![Runtime architecture](diagrams/runtime-architecture.png)
 
@@ -18,7 +18,7 @@
 
 - Windows **agents**. Linux and macOS only for job execution. The Windows installer can stand up a control plane.
 - General CI/CD or container build orchestration.
-- Multi-step DAGs / job dependencies (tracked on the [[Roadmap]]).
+- Multi-step DAGs / job dependencies (tracked on the [Roadmap](Roadmap.md)).
 - Multi-tenant SaaS. Single-tenant self-host first.
 
 ## Topology
@@ -64,7 +64,7 @@ Responsibilities: authentication and RBAC, CRUD for servers/jobs/schedules, job 
 
 ### PostgreSQL 16
 
-Stores users, servers, jobs and job versions, schedules, runs, capped log output, encrypted secrets, API tokens, audit log, connectors, notifications, and retention state. See [[Data-Model]].
+Stores users, servers, jobs and job versions, schedules, runs, capped log output, encrypted secrets, API tokens, audit log, connectors, notifications, and retention state. See [Data Model](Data-Model.md).
 
 ### Agent (Go binary, one per server)
 
@@ -101,7 +101,7 @@ The agent channel is a **single gRPC bidirectional stream over mTLS**.
 - mTLS is both encryption and agent identity.
 - Typed contract via protobuf (`proto/agent.proto`).
 
-Live logs to the browser use **SSE** at `GET /api/v1/runs/:id/logs/stream` — one-directional, auto-reconnects, trivial to serve from Fiber. The web terminal uses **WebSocket** because it needs bidirectional byte-accurate I/O; see [[Web-Terminal]].
+Live logs to the browser use **SSE** at `GET /api/v1/runs/:id/logs/stream` — one-directional, auto-reconnects, trivial to serve from Fiber. The web terminal uses **WebSocket** because it needs bidirectional byte-accurate I/O; see [Web Terminal](Web-Terminal.md).
 
 ## Deployment shape
 

@@ -1,6 +1,6 @@
 # Agent installation
 
-How to put a CronCompose agent on a server from the portal, check it connected, and remove it cleanly. For control-plane setup see [[Installation]].
+How to put a CronCompose agent on a server from the portal, check it connected, and remove it cleanly. For control-plane setup see [Installation](Installation.md).
 
 ## Before you start: the gRPC address
 
@@ -133,8 +133,8 @@ sudo rm -f /Library/LaunchDaemons/com.croncompose.agent.plist /usr/local/bin/cro
 sudo rm -rf /usr/local/var/croncompose
 ```
 
-**Control-plane host:** the local agent is part of the stack. Use `./uninstall.sh` from the checkout (see [[Installation]]), not the steps above.
+**Control-plane host:** the local agent is part of the stack. Use `./uninstall.sh` from the checkout (see [Installation](Installation.md)), not the steps above.
 
 ## Reinstall
 
-After uninstalling, create the server again in the portal (or reuse it with a fresh token) and run the new install command. Related: [[Agent root access|Agent-Root-Access]].
+After uninstalling, create the server again in the portal (or reuse it with a fresh token) and run the new install command. Related: [Agent-Root-Access](Agent root access.md).

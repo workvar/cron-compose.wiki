@@ -27,7 +27,7 @@ One-time REST enroll, then mTLS stream for job sync and live logs.
 
 ![Agent enroll sync and run sequence](diagrams/agent-job-sequence.png)
 
-[Interactive HTML](html/agent-job-sequence.html) · Related: [[Agent-Protocol]] · [[How-it-Works]]
+[Interactive HTML](html/agent-job-sequence.html) · Related: [Agent Protocol](Agent-Protocol.md) · [How it Works](How-it-Works.md)
 
 **Phases**
 1. **Enroll** — operator mints a token; agent exchanges CSR for a client cert
@@ -42,7 +42,7 @@ Agent-originated runs: admit, execute, terminate.
 
 ![Job run status lifecycle](diagrams/run-status-lifecycle.png)
 
-[Interactive HTML](html/run-status-lifecycle.html) · Related: [[Data-Model]] · ADR-001 in [[Design-Decisions]]
+[Interactive HTML](html/run-status-lifecycle.html) · Related: [Data Model](Data-Model.md) · ADR-001 in [Design Decisions](Design-Decisions.md)
 
 | Status | Meaning |
 |--------|---------|
@@ -60,7 +60,7 @@ Definitions flow down; runs and logs flow up — offline-safe.
 
 ![Job definition and log data flow](diagrams/job-logs-dataflow.png)
 
-[Interactive HTML](html/job-logs-dataflow.html) · Related: [[Architecture]] · [[Security]]
+[Interactive HTML](html/job-logs-dataflow.html) · Related: [Architecture](Architecture.md) · [Security](Security.md)
 
 **Left → right**
 1. Job editor + secrets → Postgres definitions
@@ -89,4 +89,4 @@ Definitions flow down; runs and logs flow up — offline-safe.
 
 ## Regenerating
 
-Diagrams are authored as Archify candidates under `.archify/` in the main repository and finalized with the Archify CLI (`architecture`, `sequence`, `lifecycle`, `dataflow`). Wiki PNGs are screenshots of the delivered HTML.
+Diagrams are authored as Archify candidates under `.archify/` in the main repository and finalized with the Archify CLI (`architecture`, `sequence`, `lifecycle`, `dataflow`). PNGs and HTML in this folder (`docs/wiki/diagrams`, `docs/wiki/html`) are the in-repo copies; the same assets are published on the GitHub wiki.

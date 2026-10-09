@@ -1,6 +1,6 @@
 # REST API
 
-The Fiber v3 control plane exposes JSON under `/api/v1` for the Next.js UI and external callers. **Agents do not use this API** — they use the gRPC channel in [[Agent-Protocol]].
+The Fiber v3 control plane exposes JSON under `/api/v1` for the Next.js UI and external callers. **Agents do not use this API** — they use the gRPC channel in [Agent Protocol](Agent-Protocol.md).
 
 - Browser: session cookie. External callers: bearer `api_token`.
 - Live run logs: SSE. Web terminal: WebSocket (not listed below).

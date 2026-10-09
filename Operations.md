@@ -1,6 +1,6 @@
 # Operations
 
-Day-two extras on top of [[Deployment]]. Spec: [`docs/operations.md`](https://github.com/workvar/cron-compose/blob/main/docs/operations.md).
+Day-two extras on top of [Deployment](Deployment.md). Spec: [`docs/operations.md`](https://github.com/workvar/cron-compose/blob/main/docs/operations.md).
 
 ## Prometheus metrics
 

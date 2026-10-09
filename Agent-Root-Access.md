@@ -1,6 +1,6 @@
 # Agent root access
 
-**Agent root access** (server page, admin/owner, passkey step-up) restarts the agent as `root` so the [[Web terminal|Web-Terminal]] can open shells as other OS users. Spec: [`docs/operations.md`](https://github.com/workvar/cron-compose/blob/main/docs/operations.md#agent-root-access).
+**Agent root access** (server page, admin/owner, passkey step-up) restarts the agent as `root` so the [Web-Terminal](Web terminal.md) can open shells as other OS users. Spec: [`docs/operations.md`](https://github.com/workvar/cron-compose/blob/main/docs/operations.md#agent-root-access).
 
 ## How it works
 

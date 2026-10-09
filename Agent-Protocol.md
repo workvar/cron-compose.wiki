@@ -1,6 +1,6 @@
 # Agent protocol
 
-> Sequence diagram: [[Diagrams#Agent enroll, sync, and run]] · Run states: [[Diagrams#Job run status lifecycle]]
+> Sequence diagram: [Agent enroll, sync, and run](Diagrams.md#agent-enroll-sync-and-run) · Run states: [Job run status lifecycle](Diagrams.md#job-run-status-lifecycle)
 
 
 
@@ -37,7 +37,7 @@ One gRPC bidi stream: `AgentStream(stream AgentMessage) returns (stream ServerMe
 | `RunStarted` | run_id, job_id, job_version_id, trigger, started_at |
 | `LogChunk` | run_id, stream (stdout/stderr), seq, data |
 | `RunFinished` | status, exit_code, finished_at, duration_ms |
-| Connector / terminal / update acks | See [[Connectors]] and [[Web-Terminal]] |
+| Connector / terminal / update acks | See [Connectors](Connectors.md) and [Web Terminal](Web-Terminal.md) |
 
 ### Control plane → agent
 

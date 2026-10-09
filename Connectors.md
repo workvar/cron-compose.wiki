@@ -48,7 +48,7 @@ How the agent finds sockets (since **v0.0.3**):
 2. Retry with passwordless `sudo` for `ss` / `lsof` when sudoers allows it.
 3. Map PIDs to owners: systemd via `systemctl show` + cgroup PIDs; pm2 via `jlist` + child processes.
 
-**If the page is empty but connectors show services running**, re-run the installer or `sudo ./install/lib/agent_sudoers.sh <agent-user>`. See [[Operations#agent-socket-inspection-ports-page|Operations — socket inspection]].
+**If the page is empty but connectors show services running**, re-run the installer or `sudo ./install/lib/agent_sudoers.sh <agent-user>`. See [Operations — socket inspection](Operations.md#agent-socket-inspection-ports-page).
 
 | Install | Typical agent user | Sudoers |
 |---------|-------------------|---------|

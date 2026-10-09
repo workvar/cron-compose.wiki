@@ -2,7 +2,7 @@
 
 Architecture Decision Records (ADRs) for CronCompose. Each records the options considered, the choice made, and the consequences. Source of truth for the narrative lives in the repo docs (`docs/architecture.md`, `docs/security.md`, `docs/agent-protocol.md`); this page is the indexed summary for wiki readers.
 
-See also: [[Diagrams]] · [[Architecture]] · [[How-it-Works]]
+See also: [Diagrams](Diagrams.md) · [Architecture](Architecture.md) · [How it Works](How-it-Works.md)
 
 ---
 
@@ -24,7 +24,7 @@ See also: [[Diagrams]] · [[Architecture]] · [[How-it-Works]]
 - Catch-up policy (`once` / `all` / `skip`) decides what happens after a long offline period.
 - “Run now” still works as a live-stream command.
 
-**Diagram:** [[Diagrams#Job definition and log data flow]]
+**Diagram:** [Job definition and log data flow](Diagrams.md#job-definition-and-log-data-flow)
 
 ---
 
@@ -46,7 +46,7 @@ See also: [[Diagrams]] · [[Architecture]] · [[How-it-Works]]
 - Protocol can map to WebSocket later if self-hosters need it; message set is transport-agnostic enough.
 - Edge / reverse-proxy modes exist for environments that cannot end-to-end mTLS to `:9090`.
 
-**Diagram:** [[Diagrams#Agent enroll, sync, and run]]
+**Diagram:** [Agent enroll, sync, and run](Diagrams.md#agent-enroll-sync-and-run)
 
 ---
 
@@ -58,7 +58,7 @@ See also: [[Diagrams]] · [[Architecture]] · [[How-it-Works]]
 **Decision:** Agents push `LogChunk`s up gRPC; `LogBroker` fans them to `GET /api/v1/runs/:id/logs/stream` (SSE).
 
 **Why SSE:** one-directional, auto-reconnects, trivial to serve from Fiber.  
-**Exception:** the [[Web-Terminal]] uses WebSocket because it needs bidirectional byte-accurate I/O.
+**Exception:** the [Web Terminal](Web-Terminal.md) uses WebSocket because it needs bidirectional byte-accurate I/O.
 
 ---
 
@@ -82,7 +82,7 @@ See also: [[Diagrams]] · [[Architecture]] · [[How-it-Works]]
 - Control plane decrypts only when building `SyncJobs` and sends secrets over mTLS.
 - Agent passes secrets as env vars at exec time; never interpolates into the on-disk script.
 
-See [[Security]].
+See [Security](Security.md).
 
 ---
 
@@ -93,7 +93,7 @@ See [[Security]].
 
 **Decision:** One deployment = one tenant. Roles (owner / admin / operator / viewer) live inside that tenant. An `org_id` can be added later without reshaping core tables.
 
-**Non-goals retained:** Windows agents, general CI/CD, multi-step DAGs (see [[Roadmap]]).
+**Non-goals retained:** Windows agents, general CI/CD, multi-step DAGs (see [Roadmap](Roadmap.md)).
 
 ---
 
@@ -104,7 +104,7 @@ See [[Security]].
 
 **Decision:** Connectors are additive: discovery, config edit (validate → backup → apply), lifecycle actions, and object logs all ride the existing outbound stream, audit log, and RBAC. No new inbound path.
 
-See [[Connectors]].
+See [Connectors](Connectors.md).
 
 ---
 
@@ -118,7 +118,7 @@ See [[Connectors]].
 - Passkey step-up can elevate via a narrow `agent-privctl elevate|demote` sudoers path (never `NOPASSWD: ALL`).
 - Root install (`AGENT_RUN_AS_ROOT=1`) is recorded on the server row so the UI matches reality.
 
-See [[Agent-Root-Access]].
+See [Agent Root Access](Agent-Root-Access.md).
 
 ---
 
@@ -135,9 +135,9 @@ See [[Agent-Root-Access]].
 
 | Topic | Page |
 |-------|------|
-| Topology and components | [[Architecture]] |
-| End-to-end operator loop | [[How-it-Works]] |
-| Protocol messages | [[Agent-Protocol]] |
-| Schema | [[Data-Model]] |
-| Threat model | [[Security]] |
-| Visual maps | [[Diagrams]] |
+| Topology and components | [Architecture](Architecture.md) |
+| End-to-end operator loop | [How it Works](How-it-Works.md) |
+| Protocol messages | [Agent Protocol](Agent-Protocol.md) |
+| Schema | [Data Model](Data-Model.md) |
+| Threat model | [Security](Security.md) |
+| Visual maps | [Diagrams](Diagrams.md) |

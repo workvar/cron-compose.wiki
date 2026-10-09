@@ -1,6 +1,6 @@
 # Data model
 
-> Run status map: [[Diagrams#Job run status lifecycle]] · Definition sync: [[Diagrams#Job definition and log data flow]] · [[Design-Decisions#ADR-004 — Immutable job versions]]
+> Run status map: [Job run status lifecycle](Diagrams.md#job-run-status-lifecycle) · Definition sync: [Job definition and log data flow](Diagrams.md#job-definition-and-log-data-flow) · [ADR-004 — Immutable job versions](Design-Decisions.md#adr-004-immutable-job-versions)
 
 PostgreSQL. IDs are ULIDs stored as `text` (sortable, agent-generatable). Timestamps are `timestamptz`. JSON is `jsonb`. Spec: [`docs/data-model.md`](https://github.com/workvar/cron-compose/blob/main/docs/data-model.md). Schema evolves via numbered files in [`migrations/`](https://github.com/workvar/cron-compose/tree/main/migrations).
 
@@ -29,7 +29,7 @@ Multi-tenancy is deferred. One deployment is one tenant; `org_id` can be added l
 - **Job versions are immutable.** Editing a script never mutates a row. A run always points at the exact `job_version_id` it executed.
 - **Run IDs can be agent-generated.** Offline agents upload later; the control plane upserts by `id`.
 - **Logs live in Postgres** up to `RUN_LOG_MAX_BYTES`, then a truncation marker. Object storage is not built.
-- **Secrets store ciphertext only.** Decrypt at sync time over mTLS. See [[Security]].
+- **Secrets store ciphertext only.** Decrypt at sync time over mTLS. See [Security](Security.md).
 - **Label targeting.** `jobs.server_id` may be null; `target_kind = 'labels'` plus jsonb selector, resolved at sync and run-now time. Deleting a server SET NULL rather than cascading those jobs.
 
 ## Run statuses

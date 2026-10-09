@@ -4,13 +4,13 @@ CronCompose has one operator-facing loop: **define a server → enroll an agent 
 
 ![Agent enroll, sync, and run](diagrams/agent-job-sequence.png)
 
-Full gallery: [[Diagrams]] · Why agent-local scheduling: [[Design-Decisions#ADR-001 — Agent-local scheduler (not central)]]
+Full gallery: [Diagrams](Diagrams.md) · Why agent-local scheduling: [ADR-001 — Agent-local scheduler (not central)](Design-Decisions.md#adr-001-agent-local-scheduler-not-central)
 
 ## 1. Sign in
 
 The control plane upserts a seed admin from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` on boot (role `owner`). You sign in with email and password; the browser stores an HttpOnly session cookie (`cc_session`, HMAC-SHA256, 7-day TTL). Optional OIDC SSO can sit alongside password login. API callers use a bearer token instead of a cookie.
 
-Roles, lowest to highest: **viewer → operator → admin → owner**. See [[Security]].
+Roles, lowest to highest: **viewer → operator → admin → owner**. See [Security](Security.md).
 
 ## 2. Add a server
 
@@ -105,4 +105,4 @@ Operator                    Control plane                 Agent
    |<---- live logs --------------|<---- RunFinished -------|
 ```
 
-That loop is the product. Architecture detail: [[Architecture]]. Wire protocol: [[Agent-Protocol]].
+That loop is the product. Architecture detail: [Architecture](Architecture.md). Wire protocol: [Agent Protocol](Agent-Protocol.md).

@@ -1,6 +1,6 @@
 # Deployment
 
-How to run CronCompose in production. Install steps are on [[Installation]]; this page is topology, TLS, configuration, and day-two operations.
+How to run CronCompose in production. Install steps are on [Installation](Installation.md); this page is topology, TLS, configuration, and day-two operations.
 
 ## Topology
 
@@ -43,7 +43,7 @@ The control plane reads the environment. Source installs use a `0600` `.env` at 
 | `SECRETS_MASTER_KEY` | 32-byte hex wrapping stored secrets. **Set in prod.** Back it up. |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Bootstrap admin; upserted **every boot**. |
 | `TLS_DIR` / `TLS_HOSTS` | Agent-facing CA + server cert. Persist `TLS_DIR`. SANs must include the name agents dial. |
-| `OIDC_*` | Optional SSO. Prompted by `./install/install.sh --advanced`, or set in `.env` and restart. See [[Operations#OIDC SSO]]. |
+| `OIDC_*` | Optional SSO. Prompted by `./install/install.sh --advanced`, or set in `.env` and restart. See [OIDC SSO](Operations.md#oidc-sso). |
 | `METRICS_TOKEN` | If set, `/metrics` requires `Authorization: Bearer`. |
 | `RUN_LOG_MAX_BYTES` | Per-run log cap. Default 5 MiB. |
 | `RETENTION_*_DAYS` | Prune windows. `0` (default) never prunes. |
@@ -114,7 +114,7 @@ Keep run rows longer than their logs. Watch `cc_retention_deleted_total` and `cc
 ## Health
 
 - `GET /healthz` — liveness plus a Postgres ping. Use for container and LB checks.
-- `GET /metrics` — Prometheus. See [[Operations]].
+- `GET /metrics` — Prometheus. See [Operations](Operations.md).
 
 ## Agent self-update
 
@@ -122,4 +122,4 @@ Off unless `AGENT_UPDATE_VERSION`, `AGENT_UPDATE_URL`, and `AGENT_UPDATE_SHA256`
 
 ## Hardening
 
-Use the checklist on [[Security]]. Persist Postgres and `TLS_DIR`. Do not expose 5432. Do not expose the Next.js port; only the control plane’s HTTP and gRPC ports should be reachable.
+Use the checklist on [Security](Security.md). Persist Postgres and `TLS_DIR`. Do not expose 5432. Do not expose the Next.js port; only the control plane’s HTTP and gRPC ports should be reachable.

@@ -89,4 +89,4 @@ The UI is a Next.js App Router app at `/app`. Use a current Chromium, Firefox, o
 
 ## Versioning
 
-Tagged releases: **v0.0.3** (latest), v0.0.2, v0.0.1. See [[Releases]]. Agent packages and static binaries are attached to GitHub Releases. The control plane can offer agents a checksum-verified self-update when `AGENT_UPDATE_VERSION`, `AGENT_UPDATE_URL`, and `AGENT_UPDATE_SHA256` are all set (or via GitHub release polling). There is no unverified update path.
+Tagged releases: **v0.0.3** (latest), v0.0.2, v0.0.1. See [Releases](Releases.md). Agent packages and static binaries are attached to GitHub Releases. The control plane can offer agents a checksum-verified self-update when `AGENT_UPDATE_VERSION`, `AGENT_UPDATE_URL`, and `AGENT_UPDATE_SHA256` are all set (or via GitHub release polling). There is no unverified update path.
